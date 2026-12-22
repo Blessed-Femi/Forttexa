@@ -2,12 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import {
   simulateSampleCase,
-  type SampleCaseTransition,
-  type SampleCaseVersionResult,
+  type SimulationInputCase,
 } from "@/lib/decision/simulate";
 import { defaultDailyUsage } from "@/lib/scenarios/seed";
 import { defaultPolicyConfig } from "@/lib/policy/engine";
-import type { PolicyConfig } from "@/lib/types/domain";
+import type { AgentAction, PolicyConfig } from "@/lib/types/domain";
 
 function makeAction(
   id: string,

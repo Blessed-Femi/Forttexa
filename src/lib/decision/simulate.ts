@@ -7,6 +7,7 @@ import type {
   DecisionResult,
   DecisionType,
   PolicyConfig,
+  PolicyTrigger,
 } from "@/lib/types/domain";
 
 /**
@@ -193,7 +194,7 @@ export async function simulateSampleCase(
 
   const perVersion: SampleCaseVersionResult[] = [];
   for (const { version, policy } of sorted) {
-    const result = await evaluateDecision(inputCase.action, policy, usage, inputCase.payment);
+    const result = await evaluateDecision(inputCase.action, policy, usage);
     perVersion.push({
       version,
       decision: result.decision,
@@ -206,8 +207,6 @@ export async function simulateSampleCase(
     const prev = perVersion[i - 1];
     const curr = perVersion[i];
 
-    const fromDecisions = new Set([prev.decision]);
-    const toDecisions = new Set([curr.decision]);
     const decisionChanged = prev.decision !== curr.decision;
 
     const prevTriggerCodes = new Set(prev.triggeredPolicies.map((t) => t.code));
